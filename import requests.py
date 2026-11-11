@@ -39,7 +39,7 @@ def download_pdf(date):
     local_filename = os.path.join(DOWNLOAD_DIR, f"MyGov_{date.strftime('%Y_%m_%d')}.pdf")
     try:
         print(f"Downloading {url} ...")
-        response = requests.get(url, verify=False)
+        response = requests.get(url, timeout=30, verify=False)
         if response.status_code == 200:
             with open(local_filename, 'wb') as f:
                 f.write(response.content)

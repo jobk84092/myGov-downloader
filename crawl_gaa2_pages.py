@@ -98,7 +98,7 @@ def download_pdf(url, filename):
 def extract_pdf_links_from_archive(archive_url):
     try:
         logger.info(f"Scraping archive page: {archive_url}")
-        response = requests.get(archive_url, verify=False)
+        response = requests.get(archive_url, timeout=30, verify=False)
         if response.status_code != 200:
             logger.error(f"Failed to fetch {archive_url}: Status code {response.status_code}")
             return []
@@ -120,7 +120,7 @@ def extract_pdf_links_from_archive(archive_url):
 def extract_pdf_links_from_mygov(archive_url):
     try:
         logger.info(f"Scraping mygov.go.ke page: {archive_url}")
-        response = requests.get(archive_url, verify=False)
+        response = requests.get(archive_url, timeout=30, verify=False)
         if response.status_code != 200:
             logger.error(f"Failed to fetch {archive_url}: Status code {response.status_code}")
             return []
@@ -140,7 +140,7 @@ def extract_pdf_links_from_mygov(archive_url):
 def extract_pdf_links_from_ict(archive_url):
     try:
         logger.info(f"Scraping ict.go.ke page: {archive_url}")
-        response = requests.get(archive_url, verify=False)
+        response = requests.get(archive_url, timeout=30, verify=False)
         if response.status_code != 200:
             logger.error(f"Failed to fetch {archive_url}: Status code {response.status_code}")
             return []
